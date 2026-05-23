@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تكبيرات عيد الأضحى المبارك</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital@0;1&family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="stars"></div>
+        <div class="moon"></div>
+
+        <section id="home-section" class="page-section active">
+            <h1 class="main-title">تكبيرات عيد الأضحى المبارك</h1>
+            <p class="subtitle">أعاده الله علينا وعليكم باليمن والبركات ١٤٤٧ هـ</p>
+            <div class="card bg-gold-gradient">
+                <p class="quote">"الله أكبر كبيراً، والحمد لله كثيراً، وسبحان الله بكرة وأصيلاً"</p>
+            </div>
+            <button class="btn btn-primary" onclick="navigateTo('counter-section')">ابدأ تكبيرات العيد <i class="fa-solid fa-arrow-left"></i></button>
+        </section>
+
+        <section id="counter-section" class="page-section">
+            <h2 class="section-title">سبّح واذكر الله</h2>
+            
+            <div class="counter-wrapper">
+                <svg class="progress-ring" width="200" height="200">
+                    <circle class="progress-ring__circle-bg" stroke="#1a2e40" stroke-width="8" fill="transparent" r="90" cx="100" cy="100"/>
+                    <circle class="progress-ring__circle" stroke="#d4af37" stroke-width="8" fill="transparent" r="90" cx="100" cy="100"/>
+                </svg>
+                <div class="counter-display" id="counter-text">٠</div>
+            </div>
+
+            <div class="target-selector">
+                <span class="target-badge active" onclick="setTarget(33)">٣٣</span>
+                <span class="target-badge" onclick="setTarget(100)">١٠٠</span>
+                <span class="target-badge" onclick="setTarget(1000)">١٠٠٠</span>
+            </div>
+
+            <button id="takbir-btn" class="btn-takbir">الله أكبر</button>
+            <button class="btn-reset" onclick="resetCounter()"><i class="fa-solid fa-rotate-right"></i> إعادة ضبط</button>
+        </section>
+
+        <section id="audio-section" class="page-section">
+            <h2 class="section-title">انعكاس التكبير</h2>
+            <div class="audio-card">
+                <div class="audio-icon"><i class="fa-solid fa-mosque"></i></div>
+                <p>استمع إلى تكبيرات العيد بأجمل الأصوات</p>
+                
+                <audio id="audio-player" src="takbir.mp3" loop></audio>
+                
+                <div class="audio-controls">
+                    <button id="play-btn" class="btn-audio-toggle" onclick="toggleAudio()">
+                        <i class="fa-solid fa-play"></i> تشغيل التكبيرات
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="share-section" class="page-section">
+            <h2 class="section-title">شارك التكبيرات</h2>
+            <p class="subtitle">الدال على الخير كفاعله، شارك الأجر مع من تحب</p>
+            
+            <div class="share-grid">
+                <div class="share-item" onclick="sharePlatform('whatsapp')">
+                    <i class="fa-brands fa-whatsapp" style="color: #25D366;"></i>
+                    <span>واتساب</span>
+                </div>
+                <div class="share-item" onclick="sharePlatform('telegram')">
+                    <i class="fa-brands fa-telegram" style="color: #0088cc;"></i>
+                    <span>تليجرام</span>
+                </div>
+                <div class="share-item" onclick="sharePlatform('facebook')">
+                    <i class="fa-brands fa-facebook" style="color: #1877F2;"></i>
+                    <span>فيسبوك</span>
+                </div>
+                <div class="share-item" onclick="copyLink()">
+                    <i class="fa-solid fa-link" style="color: #d4af37;"></i>
+                    <span>نسخ الرابط</span>
+                </div>
+            </div>
+        </section>
+
+        <nav class="bottom-nav">
+            <div class="nav-item active" onclick="handleNavClick(this, 'home-section')">
+                <i class="fa-solid fa-house"></i>
+                <span>الرئيسية</span>
+            </div>
+            <div class="nav-item" onclick="handleNavClick(this, 'counter-section')">
+                <i class="fa-solid fa-calculator"></i>
+                <span>العداد</span>
+            </div>
+            <div class="nav-item" onclick="handleNavClick(this, 'audio-section')">
+                <i class="fa-solid fa-volume-high"></i>
+                <span>التكبيرات</span>
+            </div>
+            <div class="nav-item" onclick="handleNavClick(this, 'share-section')">
+                <i class="fa-solid fa-share-nodes"></i>
+                <span>مشاركة</span>
+            </div>
+        </nav>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
